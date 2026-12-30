@@ -1,0 +1,42 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const GalaApp());
+}
+
+class GalaApp extends StatelessWidget {
+  const GalaApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Gala Especial',
+      theme: ThemeData(primarySwatch: Colors.purple),
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('GALA ESPECIAL - LUANDA')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          const Text('Bem-vindo a Gala Especial!', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 10),
+          const Text('Ganha dinheiro em Luanda com missões, vídeos e convites.'),
+          const SizedBox(height: 20),
+          Card(child: ListTile(leading: const Icon(Icons.star), title: const Text('Missão Diária'), subtitle: const Text('Ganha 500 Kz'), trailing: const Text('Começar'))),
+          Card(child: ListTile(leading: const Icon(Icons.video_library), title: const Text('Ver Vídeos'), subtitle: const Text('Ganha 100 Kz por vídeo'), trailing: const Text('Ver'))),
+          Card(child: ListTile(leading: const Icon(Icons.people), title: const Text('Convidar Amigos'), subtitle: const Text('Ganha 1000 Kz por amigo'), trailing: const Text('Convidar'))),
+          const SizedBox(height: 20),
+          ElevatedButton(onPressed: () {}, child: const Text('COMEÇAR A GANHAR')),
+        ],
+      ),
+    );
+  }
+}
